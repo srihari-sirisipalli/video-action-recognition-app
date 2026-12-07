@@ -1,50 +1,37 @@
 # Video Action Recognition App
 
-This is a simple Python application using Tkinter, OpenCV, and TensorFlow to perform action recognition on a selected video file. The app leverages the I3D (Inflated 3D ConvNet) model from TensorFlow Hub for action recognition.
+A desktop application that classifies the action shown in a video file. It uses Tkinter for the window, OpenCV to read frames and the I3D (Inflated 3D ConvNet) model from TensorFlow Hub, trained on the Kinetics-400 dataset, to predict the action label.
 
-## Prerequisites
+## Requirements
 
-Before running the application, make sure you have the following libraries installed:
+- Python 3 with Tkinter (Tkinter ships with the standard Python installers)
+- The packages listed in `requirements.txt`: `opencv-python`, `numpy`, `tensorflow`, `tensorflow-hub`
+- An internet connection on first run, to download the I3D model and the Kinetics-400 label map
 
-- `tkinter`
-- `opencv-python`
-- `numpy`
-- `tensorflow`
-- `tensorflow-hub`
-
-You can install them using the following command:
+## Installation
 
 ```bash
-pip install tk opencv-python numpy tensorflow tensorflow-hub
+pip install -r requirements.txt
 ```
 
 ## Usage
 
-To use the Video Action Recognition App, follow these steps:
-
-1. Run the application by executing the `main.py` script.
+1. Start the application:
    ```bash
-   python main.py
+   python app.py
    ```
+2. The window "Video Action Recognition App" opens.
+3. Click "Select Video" and choose a `.mp4` or `.avi` file. The selected path appears below the button.
+4. Click "Start Recognition".
+5. The predicted action appears next to "Recognized Action".
 
-2. The app window will appear with the title "Video Action Recognition App."
+![Application window](https://github.com/srihari-sirisipalli/video-action-recognition-app/assets/67143581/105a01af-7d5a-42dc-b729-41104f407d85)
 
-3. Click the "Select Video" button to choose a video file (supported formats: `.mp4` and `.avi`).
+## How it works
 
-4. After selecting the video, the path will be displayed below the button.
-
-5. Click the "Start Recognition" button to initiate the action recognition process.
-
-6. The recognized action label will be displayed below the "Recognized Action" label.
-
-## Implementation Details
-
-- The app uses Tkinter for the graphical user interface.
-- The I3D model for action recognition is loaded from TensorFlow Hub.
-- Kinetics-400 action labels are fetched from a specified URL.
-
-![image](https://github.com/srihari-sirisipalli/video-action-recognition-app/assets/67143581/105a01af-7d5a-42dc-b729-41104f407d85)
-
+- The I3D model is loaded from TensorFlow Hub at startup.
+- The Kinetics-400 action labels are downloaded from the DeepMind kinetics-i3d repository.
+- Frames are read from the selected video with OpenCV and passed to the model, which returns the most likely of the 400 action classes.
 
 ## License
 
@@ -52,5 +39,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Acknowledgments
 
-- TensorFlow Hub: [https://tfhub.dev/deepmind/i3d-kinetics-400/1](https://tfhub.dev/deepmind/i3d-kinetics-400/1)
-- Kinetics-400 Label Map: [https://github.com/deepmind/kinetics-i3d/blob/master/data/label_map.txt](https://github.com/deepmind/kinetics-i3d/blob/master/data/label_map.txt)
+- I3D model on TensorFlow Hub: [https://tfhub.dev/deepmind/i3d-kinetics-400/1](https://tfhub.dev/deepmind/i3d-kinetics-400/1)
+- Kinetics-400 label map: [https://github.com/deepmind/kinetics-i3d/blob/master/data/label_map.txt](https://github.com/deepmind/kinetics-i3d/blob/master/data/label_map.txt)
